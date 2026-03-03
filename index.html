@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Humanity Support Hub</title>
+  <meta name="description" content="A simple, verified hub for help, donations, and support resources during global tensions." />
+  <style>
+    :root { --bg:#0b1220; --card:#111b2e; --text:#e7eefc; --muted:#a9b6d3; --accent:#4da3ff; --good:#36d399; }
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#070b14,#0b1220 30%,#070b14);color:var(--text)}
+    a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:980px;margin:0 auto;padding:28px}
+    header{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:12px;background:radial-gradient(circle at 30% 30%,#4da3ff,#1b2b55);display:grid;place-items:center;font-weight:800}
+    .badge{display:inline-flex;gap:8px;align-items:center;background:rgba(77,163,255,.12);border:1px solid rgba(77,163,255,.25);padding:8px 10px;border-radius:999px;color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:18px}
+    .card{grid-column:span 12;background:rgba(17,27,46,.9);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:18px}
+    @media(min-width:860px){
+      .card.half{grid-column:span 6}
+      .card.third{grid-column:span 4}
+    }
+    h1{font-size:28px;margin:0 0 10px}
+    h2{font-size:18px;margin:0 0 10px}
+    p{margin:8px 0;color:var(--muted);line-height:1.5}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04);color:var(--text)}
+    .btn.primary{background:rgba(77,163,255,.18);border-color:rgba(77,163,255,.35)}
+    .list{margin:10px 0 0;padding-left:18px;color:var(--muted)}
+    .note{margin-top:10px;padding:12px;border-radius:12px;border:1px dashed rgba(255,255,255,.18);color:var(--muted)}
+    footer{margin:28px 0 10px;color:var(--muted);font-size:13px}
+    .tag{display:inline-block;margin-left:8px;color:var(--good);font-weight:700}
+    select,input{width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0b1220;color:var(--text)}
+    .small{font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">H</div>
+        <div>
+          <div class="badge">Humanity Support Hub • Verified-first • No rumors</div>
+          <h1>Help people, not panic.</h1>
+        </div>
+      </div>
+      <div class="badge">Last updated: <span id="ts"></span></div>
+    </header>
+
+    <div class="grid">
+      <section class="card half">
+        <h2>What this site is</h2>
+        <p>
+          A clean hub for <b>trusted aid links</b>, <b>safe donations</b>, and <b>support resources</b>
+          during ongoing global tensions.
+        </p>
+        <div class="btns">
+          <a class="btn primary" href="#donate">Donate safely</a>
+          <a class="btn" href="#help">Find help</a>
+          <a class="btn" href="#volunteer">Volunteer</a>
+          <a class="btn" href="#updates">Updates policy</a>
+        </div>
+        <div class="note small">
+          ⚠️ Verification rule: We only share information that can be confirmed by reputable organizations.
+        </div>
+      </section>
+
+      <section class="card half" id="help">
+        <h2>Find help (choose a region)</h2>
+        <p>Select a region to view trusted starting points. (You can edit these links.)</p>
+        <select id="region">
+          <option value="global">Global</option>
+          <option value="europe">Europe</option>
+          <option value="middleeast">Middle East</option>
+          <option value="southasia">South Asia</option>
+          <option value="americas">Americas</option>
+          <option value="africa">Africa</option>
+        </select>
+        <ul class="list" id="helpLinks"></ul>
+        <p class="small">If this is an immediate emergency, contact your local emergency number.</p>
+      </section>
+
+      <section class="card third" id="donate">
+        <h2>Donate safely <span class="tag">recommended</span></h2>
+        <p>Use reputable organizations and confirm the destination before sending money.</p>
+        <ul class="list">
+          <li>Prefer official sites of global humanitarian orgs.</li>
+          <li>Avoid “urgent” social-media-only fundraisers.</li>
+          <li>Keep receipts + screenshots for transparency.</li>
+        </ul>
+        <div class="note small">Tip: If you add donation links, list 2–3 well-known orgs only.</div>
+      </section>
+
+      <section class="card third" id="volunteer">
+        <h2>Volunteer / Offer help</h2>
+        <p>Support that’s safe and practical:</p>
+        <ul class="list">
+          <li>Translate verified info</li>
+          <li>Fundraise for reputable orgs</li>
+          <li>Donate blood where appropriate</li>
+          <li>Share “how to get help” guides</li>
+        </ul>
+        <div class="note small">Safety: never share home addresses or meet strangers alone.</div>
+      </section>
+
+      <section class="card third">
+        <h2>Mental support</h2>
+        <p>Stress is normal. Small steps help.</p>
+        <ul class="list">
+          <li>Limit doom-scrolling (set a timer)</li>
+          <li>Breathe: inhale 4, hold 4, exhale 6</li>
+          <li>Talk to someone you trust</li>
+        </ul>
+        <div class="note small">Add local support lines/resources for your country.</div>
+      </section>
+
+      <section class="card" id="updates">
+        <h2>Updates policy (rumor-free)</h2>
+        <p>
+          This site does <b>not</b> post sensational claims. Any update must include:
+        </p>
+        <ul class="list">
+          <li>Date + time</li>
+          <li>Source link (reputable organization or major newsroom)</li>
+          <li>What is confirmed vs. what is unknown</li>
+        </ul>
+        <div class="note small">
+          If you can’t verify it, don’t publish it.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Contact / Contribute</h2>
+        <p>Add a simple email so people can suggest verified resources.</p>
+        <input placeholder="Example: help@yourdomain.com (optional)" />
+        <p class="small">You can also add a Google Form for submissions.</p>
+      </section>
+    </div>
+
+    <footer>
+      © <span id="year"></span> Humanity Support Hub • Built for public benefit • Keep it verified.
+    </footer>
+  </div>
+
+  <script>
+    const ts = new Date();
+    document.getElementById("ts").textContent = ts.toLocaleString();
+    document.getElementById("year").textContent = ts.getFullYear();
+
+    const data = {
+      global: [
+        ["United Nations (UN) — main portal", "https://www.un.org/"],
+        ["International Federation of Red Cross and Red Crescent Societies (IFRC)", "https://www.ifrc.org/"],
+        ["UN Refugee Agency (UNHCR)", "https://www.unhcr.org/"]
+      ],
+      europe: [
+        ["IFRC (Europe)", "https://www.ifrc.org/"],
+        ["UNHCR (Europe)", "https://www.unhcr.org/"]
+      ],
+      middleeast: [
+        ["IFRC", "https://www.ifrc.org/"],
+        ["UNHCR", "https://www.unhcr.org/"]
+      ],
+      southasia: [
+        ["IFRC", "https://www.ifrc.org/"],
+        ["UNHCR", "https://www.unhcr.org/"]
+      ],
+      americas: [
+        ["IFRC", "https://www.ifrc.org/"],
+        ["UNHCR", "https://www.unhcr.org/"]
+      ],
+      africa: [
+        ["IFRC", "https://www.ifrc.org/"],
+        ["UNHCR", "https://www.unhcr.org/"]
+      ]
+    };
+
+    const region = document.getElementById("region");
+    const list = document.getElementById("helpLinks");
+    function render() {
+      list.innerHTML = "";
+      (data[region.value] || data.global).forEach(([name, url]) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<a href="${url}" target="_blank" rel="noreferrer">${name}</a>`;
+        list.appendChild(li);
+      });
+    }
+    region.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>
